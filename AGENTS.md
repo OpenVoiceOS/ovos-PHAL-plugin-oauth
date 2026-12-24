@@ -29,13 +29,13 @@ python3 docs/check_examples.py  # compares the docs with the source
 | File | Check |
 | :--- | :--- |
 | `build-tests.yml` | Builds the package and installs the wheel on several Python versions. |
-| `lint.yml` | Runs `ruff check`. |
+| `lint.yml` | Runs `ruff check`, which only reports. Runs `actionlint` on the workflow files, and a finding fails the job. |
 | `opm-check.yml` | Checks that `ovos-plugin-manager` detects the plugin. |
 | `repo-health.yml` | Checks the version file, README, license and setup file. |
 | `license_check.yml` | Checks the licenses of the dependencies. |
 | `pip_audit.yml` | Audits the dependencies for known vulnerabilities. |
 | `release-preview.yml` | Previews the release on a pull request. |
-| `release_workflow.yml` | Publishes an alpha after a merge to `dev`. |
+| `release_workflow.yml` | Publishes an alpha after a merge to `dev`, unless the merge changes only documentation. |
 | `publish_stable.yml` | Publishes a stable release on a push to `master` or `main`. |
 | `conventional-label.yml` | Labels a pull request from its conventional commit title. |
 

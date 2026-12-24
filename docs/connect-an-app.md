@@ -100,7 +100,9 @@ The reply is `oauth.refresh.response`. When `result` is `Ok`, the reply also has
 
 The refresh request goes to `token_endpoint`. The plugin does not read a `refresh_endpoint` field.
 
-A Python process of the same user can also read a token with `get_oauth_token` from [ovos-utils](https://github.com/OpenVoiceOS/ovos-utils). It refreshes an expired token. It returns `None` when an expired token has no refresh token.
+A Python process of the same user can also read a token with `get_oauth_token`. Use [ovos-utils](https://github.com/OpenVoiceOS/ovos-utils) 0.8.5 or later for this, because an earlier release does not refresh an expired token.
+
+The function tries to refresh an expired token. When the provider refuses the refresh, it returns the expired token, so compare `expires_at` with the time. It returns `None` when no token is stored. It also returns `None` when an expired token has no refresh token or no stored app.
 
 ```python
 from ovos_utils.oauth import get_oauth_token
